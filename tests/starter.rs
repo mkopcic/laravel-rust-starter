@@ -47,6 +47,20 @@ async fn only_admins_open_the_admin_area(app: Application) {
 }
 
 #[laravel::test]
+async fn admins_run_the_health_checks_from_the_dashboard(app: Application) {
+    roles().await;
+    let admin = User::factory().create().await.unwrap();
+    admin.assign_role("admin").await.unwrap();
+
+    app.get("/admin/health?fresh")
+        .acting_as(&admin)
+        .await
+        .assert_ok()
+        .assert_see("Run checks now")
+        .assert_see("Last checked");
+}
+
+#[laravel::test]
 async fn registration_assigns_the_user_role_and_logs_activity(app: Application) {
     roles().await;
 

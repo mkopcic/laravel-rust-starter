@@ -1,6 +1,6 @@
 # Laravel Rust starter kit
 
-Vlastiti starter kit na Laravel Rustu 0.3 (beta), složen prema `E:\RUST\STARTER-KIT.md`.
+Vlastiti starter kit na Laravel Rustu 0.3 (beta): auth, uloge, activity log i health provjere, s Inertia + React frontendom.
 
 ## Što je unutra
 
@@ -17,9 +17,10 @@ Vlastiti starter kit na Laravel Rustu 0.3 (beta), složen prema `E:\RUST\STARTER
 
 - **Auth (Fortify):** login, logout, registracija, zaboravljena lozinka i reset, promjena profila, promjena lozinke, potvrda lozinke, dvofaktorska autentikacija (TOTP s QR kodom, recovery kodovi).
 - **Uloge:** `admin` i `user`. Novi korisnik pri registraciji dobije ulogu `user`.
-- **Admin dio** (samo uloga `admin`): `/admin/activity` (zadnjih 50 zapisa activity loga) i `/admin/health` (Spatie Health dashboard).
+- **Welcome stranica:** gost vidi *Log in* i *Register*, ulogirani korisnik vidi svoje ime, *Log out* i *Dashboard*.
+- **Admin dio** (samo uloga `admin`): `/admin/activity` (zadnjih 50 zapisa activity loga) i `/admin/health` (Spatie Health dashboard s gumbom *Run checks now*).
 - **Activity log:** bilježi registraciju, promjenu profila, promjenu lozinke i reset lozinke (log `auth`).
-- **Health provjere:** baza, zauzeće diska, debug mode, okruženje (`production`). `health:check` se pokreće iz schedulera svake minute.
+- **Health provjere:** baza, zauzeće diska, debug mode, okruženje (`production`). `health:check` se pokreće iz schedulera svake minute; ručno iz konzole (`laravel health:check`) ili gumbom *Run checks now* na `/admin/health` (otvara `/admin/health?fresh`).
 - **Iza proxyja:** `trust_proxies(["127.0.0.1"])` za rad iza nginxa/Apachea na istom serveru.
 
 Email verifikacija i passkeys su isključeni (trebaju mail i JS klijent). Uključuju se u `src/app.rs` (`fortify.features`).
@@ -71,6 +72,8 @@ cargo test
 | Fortify akcije (registracija, profil, lozinka, reset) | `src/actions/fortify/` |
 | Activity log helper | `src/actions/activity.rs` |
 | Health provjere | `src/providers/health.rs` |
+| Health dashboard (override Spatie predloška, gumb za pokretanje) | `resources/views/vendor/health/dashboard.html` |
+| Welcome stranica | `resources/js/pages/Welcome.tsx` |
 | Rute (dashboard, settings, admin) | `src/routes/web.rs` |
 | Model korisnika (2FA kolone) | `src/models/user.rs` |
 | Migracija za Spatie Permission | `database/migrations/2026_12_12_000000_create_permission_tables.rs` |
@@ -78,13 +81,13 @@ cargo test
 | Auth stranice | `resources/js/pages/auth/` |
 | Postavke (profil, lozinka, 2FA) | `resources/js/pages/settings/Index.tsx` |
 | Admin activity log | `resources/js/pages/admin/Activity.tsx` |
-| Testovi | `tests/starter.rs` |
+| Testovi | `tests/` |
 
 Migracije za Fortify (2FA kolone), Activitylog i Health registriraju sami paketi.
 
 ## Deployment
 
-Vidi `E:\RUST\DEPLOYMENT.md` (CWP Pro i Virtualmin, više aplikacija po korisniku).
+Upute za deployment (CWP Pro i Virtualmin, više aplikacija po korisniku) još nisu u repou.
 
 ## Napomene
 
