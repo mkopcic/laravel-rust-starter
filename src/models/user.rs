@@ -1,3 +1,4 @@
+use laravel::auth::social::Provider;
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
 use laravel::mail::Address;
@@ -12,8 +13,9 @@ pub struct User {
     pub name: String,
     pub email: String,
     pub email_verified_at: Option<Timestamp>,
+    /// `None` for users who signed up with Google or GitHub and never set a password.
     #[serde(skip)]
-    pub password: PasswordHash,
+    pub password: Option<PasswordHash>,
     // Fortify's two-factor columns (added by Fortify's own migration).
     #[serde(skip)]
     pub two_factor_secret: Option<String>,
@@ -22,6 +24,8 @@ pub struct User {
     pub two_factor_confirmed_at: Option<Timestamp>,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    pub provider: Option<Provider>,
+    pub provider_id: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }

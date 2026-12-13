@@ -10,6 +10,7 @@ use laravel::inertia::{self, props};
 use laravel_fortify::{FortifyServiceProvider, LoginRateLimiter, ResponseKind};
 
 use crate::actions::fortify::{CreateNewUser, ResetUserPassword, UpdateUserPassword, UpdateUserProfileInformation};
+use crate::config::services::SocialLogin;
 use crate::models::User;
 
 /// Fortify with the application's actions, Inertia pages and rate limiters.
@@ -20,8 +21,8 @@ pub fn provider() -> FortifyServiceProvider<User> {
         .update_user_passwords_using(UpdateUserPassword)
         .reset_user_passwords_using(ResetUserPassword)
         // Pages
-        .login_view_using(|_| Ok(inertia::render("auth/Login", ()).into_response()))
-        .register_view_using(|_| Ok(inertia::render("auth/Register", ()).into_response()))
+        .login_view_using(|_| Ok(inertia::render("auth/Login", social_providers()).into_response()))
+        .register_view_using(|_| Ok(inertia::render("auth/Register", social_providers()).into_response()))
         .request_password_reset_link_view_using(|_| Ok(inertia::render("auth/ForgotPassword", ()).into_response()))
         .reset_password_view_using(|request| {
             let data = laravel_fortify::http::request_data(request);
@@ -49,4 +50,10 @@ pub fn provider() -> FortifyServiceProvider<User> {
                 .unwrap_or_default();
             Throttle::per_minute(5).by(id)
         })
+}
+
+/// Props for the login and register pages: the "Continue with ..." buttons to show.
+fn social_providers() -> inertia::Props {
+    let providers = laravel::config().section::<SocialLogin>().providers();
+    props! { socialProviders => providers }
 }

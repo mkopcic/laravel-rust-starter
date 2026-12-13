@@ -1,9 +1,10 @@
 import { Button, Input, Link } from '@fluxui-dev/react';
 import { Form, Head } from '@inertiajs/react';
 
+import SocialLogin, { type SocialProvider } from '@/components/SocialLogin';
 import AuthLayout from '@/layouts/AuthLayout';
 
-export default function Register() {
+export default function Register({ socialProviders }: { socialProviders: SocialProvider[] }) {
     return (
         <AuthLayout
             title="Create an account"
@@ -15,6 +16,8 @@ export default function Register() {
             }
         >
             <Head title="Register" />
+
+            <SocialLogin providers={socialProviders} />
 
             <Form
                 action="/register"

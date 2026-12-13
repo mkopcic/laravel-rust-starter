@@ -1,14 +1,20 @@
-use laravel::auth::Authenticate;
+use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 use spatie_permission::{MiddlewareKind, PermissionMiddleware, PermissionRegistrar};
 
-use crate::http::handlers::{admin, dashboard, settings, welcome};
+use crate::http::handlers::{admin, dashboard, settings, social, welcome};
 use crate::models::User;
 
 /// Auth routes (login, register, password reset, 2FA, profile and password updates) are
 /// registered by Fortify, see `src/providers/fortify.rs`.
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+
+    // Log in with Google or GitHub.
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/auth/{provider}/redirect", social::redirect);
+        route.get("/auth/{provider}/callback", social::callback);
+    });
 
     route.middleware(Authenticate).group(|route| {
         route.get("/dashboard", dashboard::show);

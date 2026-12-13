@@ -1,9 +1,10 @@
 import { Button, Callout, Checkbox, Input, Link } from '@fluxui-dev/react';
 import { Form, Head, usePage } from '@inertiajs/react';
 
+import SocialLogin, { type SocialProvider } from '@/components/SocialLogin';
 import AuthLayout from '@/layouts/AuthLayout';
 
-export default function Login() {
+export default function Login({ socialProviders }: { socialProviders: SocialProvider[] }) {
     const { status } = usePage().props;
 
     return (
@@ -19,6 +20,8 @@ export default function Login() {
             <Head title="Log in" />
 
             {status && <Callout variant="success" heading={status} className="mb-6" />}
+
+            <SocialLogin providers={socialProviders} />
 
             <Form action="/login" method="post" resetOnError={['password']} className="flex flex-col gap-6">
                 <Input
