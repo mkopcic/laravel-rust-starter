@@ -16,7 +16,7 @@ Vlastiti starter kit na Laravel Rustu 0.3 (beta): auth, uloge, activity log i he
 ### Funkcionalnosti
 
 - **Auth (Fortify):** login, logout, registracija, zaboravljena lozinka i reset, promjena profila, promjena lozinke, potvrda lozinke, dvofaktorska autentikacija (TOTP s QR kodom, recovery kodovi).
-- **Social login (Google, GitHub):** ugrađeni `laravel::auth::social`. Gumbi *Continue with ...* na Login i Register stranici pojave se samo za providere s ključevima u `.env`. Korisnik s uključenim 2FA i dalje mora proći 2FA korak. Postojeći račun se poveže samo ako provider potvrdi e-mail adresu.
+- **Social login (Google, GitHub):** ugrađeni `laravel::auth::social`. Gumbi *Continue with ...* na Login i Register stranici pojave se samo za providere s client ID-em i secretom u `.env` (upute: [docs/social-login.md](docs/social-login.md)). Korisnik s uključenim 2FA i dalje mora proći 2FA korak. Postojeći račun se poveže samo ako provider potvrdi e-mail adresu.
 - **Uloge:** `admin` i `user`. Novi korisnik pri registraciji dobije ulogu `user`.
 - **Welcome stranica:** gost vidi *Log in* i *Register*, ulogirani korisnik vidi svoje ime, *Log out* i *Dashboard*.
 - **Admin dio** (samo uloga `admin`): `/admin/activity` (zadnjih 50 zapisa activity loga) i `/admin/health` (Spatie Health dashboard s gumbom *Run checks now*).
@@ -26,11 +26,7 @@ Vlastiti starter kit na Laravel Rustu 0.3 (beta): auth, uloge, activity log i he
 
 ### Google i GitHub prijava
 
-1. **Google:** u [Google Cloud Consoleu](https://console.cloud.google.com/apis/credentials) napravi *OAuth client ID* tipa *Web application*, pod *Authorized redirect URIs* dodaj `http://localhost:8000/auth/google/callback` (i produkcijski `https://tvoja-domena/auth/google/callback`).
-2. **GitHub:** *Settings → Developer settings → OAuth Apps → New OAuth App*, *Authorization callback URL* `http://localhost:8000/auth/github/callback`. GitHub dopušta samo jedan callback po aplikaciji, pa za produkciju napravi zasebnu.
-3. Upiši `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` u `.env` i restartaj aplikaciju.
-
-`APP_URL` mora odgovarati adresi s koje otvaraš aplikaciju (`localhost` i `127.0.0.1` nisu isto za OAuth). Korisnik koji se registrirao preko providera nema lozinku: za prijavu formom ili za uključivanje 2FA (traži potvrdu lozinke) prvo je postavi preko *Forgot password?*.
+Postavljanje (GitHub OAuth App, Google Cloud), `.env` ključevi i česti problemi: [docs/social-login.md](docs/social-login.md).
 
 Email verifikacija i passkeys su isključeni (trebaju mail i JS klijent). Uključuju se u `src/app.rs` (`fortify.features`).
 
